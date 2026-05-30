@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sdl"
+version = "0.1.0"
+description = "Download Spotify tracks and playlists as high-quality MP3 files"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.12",
+    "spotipy>=2.24",
+    "yt-dlp>=2024.1",
+    "mutagen>=1.47",
+    "rich>=13.0",
+]
+
+[project.scripts]
+sdl = "sdl.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sdl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
